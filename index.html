@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Movies</title>
+    <!-- Bootstrap 5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Poppins Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #fff;
+        }
+        /* ================= NAVBAR ================= */
+        .district-navbar {
+            min-height: 70px;
+        }
+        .district-logo {
+            width: 105px;
+        }
+        .navbar-divider {
+            height: 35px;margin-left: 18px;margin-right: 18px;
+        }
+        .location-icon {
+            font-size: 22px;color: #6246e5;
+        }
+        .location-name {
+            font-size: 16px;line-height: 20px;font-weight: 600;
+        }
+        .location-state {
+            font-size: 13px;line-height: 18px;
+        }
+        .district-nav-link {
+            font-size: 15px;font-weight: 500;color: #4c4c4c !important;
+            padding: 9px 16px !important; white-space: nowrap;
+        }
+        .district-nav-link.active {
+            background-color: #eee9ff;color: #351488 !important; font-weight: 600;
+        }
+        .search-icon {
+            color: #5b36e8;font-size: 22px;cursor: pointer;
+        }
+        .profile-icon {
+            width: 42px;height: 42px;background-color: #dfe2e7;
+        }
+        .profile-icon i {
+            color: white;font-size: 17px;
+        }
+        /* ================= MOVIE SECTION ================= */
+        .movie-section {
+            max-width: 1250px; margin: auto; padding-top: 15px;
+        }
+        .movie-heading {
+            font-size: 27px;font-weight: 600;margin-bottom: 28px;
+        }
+        .movie-list {
+            display: flex;gap: 16px;
+        }
+        .movie-card {
+            width: 190px;min-width: 190px;border-radius: 16px;
+            overflow: hidden;border: 1px solid #e3e3e3;background-color: #fff;
+        }
+        .movie-image {
+            width: 100%;height: 250px;object-fit: cover;display: block;
+        }
+        .movie-card-body {
+            padding: 12px;min-height: 82px;
+        }
+        .movie-title {
+            font-size: 16px;line-height: 21px;
+            font-weight: 600;margin-bottom: 2px;
+        }
+        .movie-info {
+            font-size: 12px;color: #777;margin: 0;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 992px) {
+            .district-navbar {
+                min-height: 70px;
+            }
+            .movie-section {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+            .movie-list {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .movie-section {
+                padding-top: 30px;padding-left: 16px;padding-right: 16px;
+            }
+            .movie-heading {
+                font-size: 23px;
+            }
+            .movie-list {
+                gap: 12px;
+            }
+            .movie-card {
+                width: calc(50% - 6px);min-width: 0;
+            }
+            .movie-image {
+                height: auto;aspect-ratio: 0.76;
+            }
+        }
+
+        /* AbhiShek */
+        .category img {
+            padding: 10px;height: 100%; cursor: pointer;
+        }
+        .category {
+            width: 100%;
+        }
+        .footer {
+            background-color: rgb(2, 0, 4);margin-left: 5%;margin-right: 5%
+        }
+        a {
+            text-decoration: none;
+            color: black
+        }
+        #artistCarousel .carousel-item {
+            transition: transform 1.5s ease-in-out;
+        }
+        /* Tharun */
+        .mycss {
+            max-width: 1250px;margin: 0 auto !important;
+            padding: 0 !important;
+        }
+        .park-img {
+            height: 200px;object-fit: cover;
+        }
+        .carousel-control-next {
+            right: -50px;width: 40px;
+        }
+        @media (max-width: 991px) {
+            .park-img {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .park-img {
+                height: 180px;
+            }
+            .mycss {
+                padding: 0% !important;
+            }
+        }
+        /* Tharun event section */
+        .events-section {
+            max-width: 1250px;margin: 0 auto !important;
+            padding-left: 0 !important;padding-right: 0 !important;
+        }
+        .events-row {
+            overflow-x: auto;scrollbar-width: none;
+            scroll-snap-type: x mandatory;padding-bottom: 10px;
+        }
+        .events-row::-webkit-scrollbar {
+            display: none;
+        }
+        .venue-card {
+            width: 250px;min-width: 250px;
+            height: 345px;border-radius: 24px;
+            overflow: hidden;position: relative;
+            scroll-snap-align: start;color: white;background: #111;
+        }
+        .venue-card img {
+            width: 100%;height: 100%; object-fit: cover;
+        }
+
+        .venue-card::before {
+            content: ""; position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 20%, rgba(0, 0, 0, 0.32) 52%, rgba(0, 0, 0, 0.95) 100%);
+            z-index: 1;
+        }
+        .venue-details {
+            position: absolute; bottom: 15px;
+            left: 14px;right: 14px;z-index: 2;
+        }
+
+        .venue-title {
+            font-size: 18px;font-weight: 700;white-space: nowrap;
+            overflow: hidden;text-overflow: ellipsis;
+        }
+
+        .venue-address,.event-date {
+            font-size: 14px;color: #c8c8c8;
+            white-space: nowrap;overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .next-event {
+            border-top: 1px solid rgba(255, 255, 255, 0.22);margin-top: 12px;
+            padding-top: 13px;
+        }
+        .next-event-label {
+            font-size: 13px;color: #b9b9b9;
+            font-weight: 700;letter-spacing: 2px;
+        }
+        .event-title {
+            font-size: 16px; font-weight: 700;
+            margin-top: 8px;white-space: nowrap;
+            overflow: hidden;text-overflow: ellipsis;
+        }
+
+        @media (max-width: 575.98px) {
+            .venue-card {
+                width: 220px;min-width: 220px;
+                height: 310px;border-radius: 20px;
+            }
+            .venue-title {
+                font-size: 16px;
+            }
+            .event-title {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+                              <!--Navbar-->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom district-navbar">
+        <div class="container-fluid px-3">
+            <a href="#" class="navbar-brand p-0">
+                <img src="https://b.zmtcdn.com/data/edition_assets/17466982242413.svg" alt="District"
+                    class="district-logo" style="filter: invert(1);"></a>
+            <div class="border-start navbar-divider"></div>
+
+            <!-- LOCATION -->
+            <div class="d-flex align-items-center">
+                <i class="bi bi-geo-alt-fill location-icon me-2"></i>
+                <div>
+                    <div class="location-name">Vijayawada</div>
+                    <div class="location-state text-secondary"> Vijayawada, Andhra Pradesh</div>
+                </div>
+            </div>
+            <!-- MOBILE MENU BUTTON -->
+            <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse"data-bs-target="#districtMenu" 
+                     aria-controls="districtMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="districtMenu">
+                <!-- NAV LINKS -->
+                <ul class="navbar-nav mx-auto align-items-lg-center mt-3 mt-lg-0">
+                    <!-- FOR YOU -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link district-nav-link active rounded-pill"> For you
+                        </a>
+                    </li>
+                    <!-- DINING -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link district-nav-link rounded-pill"> Dining </a>
+                    </li>
+                    <!-- MOVIES -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link district-nav-link rounded-pill"> Movies</a>
+                    </li>
+                    <!-- EVENTS -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link district-nav-link rounded-pill"> Events</a>
+                    </li>
+
+                    <!---- COMEDY -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link district-nav-link rounded-pill">Comedy</a>
+                    </li>
+                    <!-- STORES -->
+
+                    <li class="nav-item">
+
+                        <a href="#" class="nav-link district-nav-link rounded-pill">Stores</a>
+                    </li>
+                    <!-- ACTIVITIES -->
+
+                    <li class="nav-item">
+
+                        <a href="#" class="nav-link district-nav-link rounded-pill">Activities</a>
+                    </li>
+                    <!-- PLAY -->
+                    <li class="nav-item">
+
+                        <a href="#" class="nav-link district-nav-link rounded-pill"> Play</a>
+                    </li>
+                </ul>
+                <!-- RIGHT SIDE -->
+                <div class="d-flex align-items-center gap-4 mt-3 mt-lg-0">
+                    <!-- SEARCH -->
+                    <i class="bi bi-search search-icon"></i>
+                    <!-- PROFILE -->
+                    <div class="profile-icon rounded-circle d-flex align-items-center justify-content-center">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!--======================Movie Section================================-->
+
+    <section class="movie-section mb-3">
+        <h2 class="movie-heading">Top Hindi movies near you</h2>
+        <!-- MOVIE LIST -->
+        <div class="movie-list">
+            <!--Movie-1-->
+            <div class="movie-card">
+                <img src="https://cdn.district.in/movies-assets/images/cinema/AW_Poster-18591030-9548-11f1-b29d-8985d3d6c644.jpg"
+                    alt="Awarapan 2" class="movie-image">
+                <div class="movie-card-body">
+                    <h5 class="movie-title">  Awarapan 2 </h5>
+                    <p class="movie-info"> UA16+ | Hindi</p>
+                </div>
+            </div>
+            <!-- Movie-2-->
+            <div class="movie-card">
+                
+                <img src="https://cdn.district.in/movies-assets/images/cinema/BT_Poster-41380200-9583-11f1-b032-abe7eab1243b.jpg"
+                    alt="Batwara 1947" class="movie-image">
+                <div class="movie-card-body">
+                    <h5 class="movie-title"> Batwara 1947</h5>
+                    <p class="movie-info"> A | Hindi </p>
+                </div>
+            </div>
+
+            <!--Movie-3 -->
+            <div class="movie-card">
+                <img src="https://cdn.district.in/movies-assets/images/cinema/2_Poster%20(5)-fdc6b1f0-7f4e-11f1-a77c-77d0d068901a.jpg"
+                    alt="Dhamaal 4" class="movie-image">
+                <div class="movie-card-body">
+                    <h5 class="movie-title">Dhamaal 4</h5>
+                    <p class="movie-info"> UA13+ | Hindi</p>
+                </div>
+            </div>
+            <!--Movie-4--> 
+
+            <div class="movie-card">
+                <img src="https://cdn.district.in/movies-assets/images/cinema/DC--The-Bloody-Valentine1-b9a772d0-865f-11f1-9fd9-7dded3d7d693.jpg"
+                    alt="DC: The Bloody Valentine" class="movie-image">
+                <div class="movie-card-body">
+                    <h5 class="movie-title">DC: The Bloody Valentine</h5>
+                    <p class="movie-info">A | Hindi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tharun -->
+
+    <div class="container-fluid py-1 mycss mb-3">
+        <div>
+            <h1 class="h4 fw-bold mb-4">Amusement parks</h1>
+            <div id="parksCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-touch="true"
+                data-bs-interval="3000">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <div class="card h-100 rounded-4 overflow-hidden border">
+                                    <img src="https://cdn.district.in/events/cd-media/image/upload/v1776305429/pwigy0ihh11jpa1xrzrr.png"
+                                        class="w-100 park-img" alt="Adventure Island">
+                                    <div class="card-body p-3">
+                                        <div class="small fw-semibold text-warning-emphasis mb-1">
+                                            Daily.10:00 AM onwards
+                                        </div>
+                                        <div class="fw-bold"> Worlds of Wonder</div>
+                                        <div class="small text-secondary">₹799 onwards</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <div class="card h-100 rounded-4 overflow-hidden border">
+                                    <img src="https://cdn.district.in/assets/prod/events/publisher/event_cover_image_vertical/2026-05-18/15/40/09/e03b3c67-7a86-467c-b6bf-37339e271e68.jpg"
+                                        class="w-100 park-img" alt="Worlds of Adventure">
+                                    <div class="card-body p-3">
+                                        <div class="small fw-semibold text-warning-emphasis mb-1">
+                                            wed 12Aug-mon.
+                                        </div>
+                                        <div class="fw-bold">Atlantic Water World</div>
+                                        <div class="small text-secondary"> ₹539 onwards</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <div class="card h-100 rounded-4 overflow-hidden border">
+                                    <img src="https://media.insider.in/image/upload/c_crop,g_custom,q_auto/v1777273190/nfnzazvngzsi8el0cfyz.jpg"
+                                        class="w-100 park-img" alt="Worlds of Adventure">
+                                    <div class="card-body p-3">
+                                        <div class="small fw-semibold text-warning-emphasis mb-1">
+                                            Daily.11:00 AM onwords
+                                        </div>
+                                        <div class="fw-bold"> Fun n Food Water Park </div>
+                                        <div class="small text-secondary">₹699 onwards</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <div class="card h-100 rounded-4 overflow-hidden border">
+                                    <img src="https://cdn.district.in/assets/events/publisher/event_cover_image_horizontal/01KZBAR7EK2JRW1ND7CP6M1WTV.jpeg"
+                                        class="w-100 park-img" alt="Worlds of Adventure">
+                                    <div class="card-body p-3">
+                                        <div class="small fw-semibold text-warning-emphasis mb-1">
+                                            Tue,11 Aug onwords
+                                        </div>
+                                        <div class="fw-bold"> KidZania|Delhi NCR</div>
+                                        <div class="small text-secondary">₹767 onwards </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <div class="card h-100 rounded-4 overflow-hidden border">
+                                    <img src="https://media.insider.in/image/upload/c_crop,g_custom/v1772980570/n1hwzhwjfr3e59hrlr03.jpg"
+                                        class="w-100 park-img" alt="Adventure Island">
+                                    <div class="card-body p-3">
+                                        <div class="small fw-semibold text-warning-emphasis mb-1">
+                                            Thu, 13 Aug onwards
+                                        </div>
+                                        <div class="fw-bold">Adventure Island </div>
+                                        <div class="small text-secondary"> ₹599 onwards</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <div class="card h-100 rounded-4 overflow-hidden border">
+                                    <img src="https://media.insider.in/image/upload/w_800/v1760719689/ss2kzva8pnnuwf30nfoq.jpg"
+                                        class="w-100 park-img" alt="Worlds of Adventure">
+                                    <div class="card-body p-3">
+                                        <div class="small fw-semibold text-warning-emphasis mb-1">
+                                             Thu, 13 Aug onwards 
+                                        </div>
+                                        <div class="fw-bold"> Worlds of Adventure </div>
+                                        <div class="small text-secondary"> ₹649 onwards</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <div class="card h-100 rounded-4 overflow-hidden border">
+                                    <img src="https://media.insider.in/image/upload/c_crop,g_custom/v1758286604/zicpdimgmoilb41dcxn2.png"
+                                        class="w-100 park-img" alt="Worlds of Adventure">
+                                    <div class="card-body p-3">
+                                        <div class="small fw-semibold text-warning-emphasis mb-1">
+                                            Thu, 13 Aug onwards
+                                        </div>
+                                        <div class="fw-bold">ISKATE by Roseat</div>
+                                        <div class="small text-secondary"> ₹1000 onwards </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <div class="card h-100 rounded-4 overflow-hidden border">
+                                    <img src="https://media.insider.in/image/upload/c_crop,g_custom/v1762250305/kzixpclcavwovvnpphqo.png"
+                                        class="w-100 park-img" alt="Worlds of Adventure">
+                                    <div class="card-body p-3">
+                                        <div class="small fw-semibold text-warning-emphasis mb-1">
+                                            Daily,12:00 AM onwards
+                                        </div>
+                                        <div class="fw-bold"> Plutus World |Rohtak</div>
+                                        <div class="small text-secondary">₹1000 onwards</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#parksCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3 d-none" aria-hidden="true">
+                    </span>
+                    <span class="visually-hidden"> Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#parksCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true">
+                    </span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Abhiskek -->
+
+    <div class="container px-3 mt-4">
+        <h3 class="fw-semibold mb-4">Artists in your District</h3>
+        <div id="artistCarousel" class="carousel slide">
+            <div class="carousel-inner">
+                <!-- SLIDE 1 -->
+                <div class="carousel-item active">
+                    <div class="row">
+                        <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                            <a href="#"><img
+                                    src="https://cdn.district.in/assets/events/publisher/event_gallery/01KXDQVSRT9P80Q1NX92CP8YST.png"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Dhanda Nyoliwala</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href="#"><img
+                                    src="https://media.insider.in/image/upload/c_crop,g_custom/v1742198687/a30tv3mqqz0xojxwoxmj.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Papon</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://media.insider.in/image/upload/c_crop,g_custom/v1754491343/ryjl4psu8u8molxu8lfg.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Krishna Das</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://media.insider.in/image/upload/c_crop,g_custom/v1734355558/ss3svxitwafamyibnx1h.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Chaar Diwaari</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""> <img
+                                    src="https://media.insider.in/image/upload/c_crop,g_custom,q_auto/v1777536623/ogn5fkljkvanltt4pkui.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Niladri Kumaar</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://media.insider.in/image/upload/c_crop,g_custom/v1732166003/v533joiuqgkp4oeg7j9j.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Gaurav Gupta</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- SLIDE 2 -->
+                <div class="carousel-item">
+                    <div class="row">
+                        <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                            <a href=""><img
+                                    src="https://media.insider.in/image/upload/c_crop,g_custom/v1732166003/v533joiuqgkp4oeg7j9j.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Gaurav Gupta</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://cdn.district.in/assets/events/publisher/event_gallery/01KV89ZA845YBH3CBECGHQTA77.png"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Abi Sampa</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://cdn.district.in/assets/events/publisher/event_gallery/01KZ3PS2NRGA9B1RAVP9KFFAXC.jpeg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Flowdan</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://cdn.district.in/assets/events/publisher/event_gallery/01KYW66X4DSW4Z6DYTVTVMCZ5H.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Kabul Bukhari</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://cdn.district.in/assets/events/publisher/event_gallery/01KYRPRTN182FJVFYJFC7E5GYV.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Neelesh Misra</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://media.insider.in/image/upload/c_crop,g_custom/v1757752231/dplyhq0qjwco71pw75mi.png"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Harshit Mahawar</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- SLIDE 3 -->
+                <div class="carousel-item">
+                    <div class="row">
+                        <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                            <a href=""><img
+                                    src="https://cdn.district.in/assets/events/publisher/event_gallery/01KZN4CWS746PFEWVWJ55BRZ9Q.png"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Suryaveer</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://cdn.district.in/assets/events/publisher/event_gallery/01KSWQA3SVN9DH5VECK1A97Z5D.png"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Nandy Sisters</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://media.insider.in/image/upload/c_crop,g_custom/v1732171031/ibxjydwbbuk077q0poda.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Nishant Suri</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://media.insider.in/image/upload/c_crop,g_custom/v1732156677/hrgowjjoagba04mloto4.jpg"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Jeeveshu Ahluwalia</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6cHrLaM2RLN_ErUIkmz0DcQkfYeG3jcP-WiTKKApTtQ&s"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Shah Rukh Khan</p>
+                            </a>
+                        </div>
+                        <div class="col text-center">
+                            <a href=""><img
+                                    src="https://cdn.district.in/assets/events/publisher/event_gallery/01KXDQVSRT9P80Q1NX92CP8YST.png"
+                                    class="rounded-circle" width="160" height="160">
+                                <p class="fw-semibold mt-2">Dhanda Nyoliwala</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- LEFT BUTTON -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#artistCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span></button>
+            <!-- RIGHT BUTTON -->
+            <button class="carousel-control-next" type="button" data-bs-target="#artistCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden"> Next </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Tharun 2nd section -->
+    <section class="events-section py-1">
+        <h3 class="fw-semibold mb-4">Events happening at venues near you</h3>
+        <div class="events-row d-flex gap-3 gap-md-4">
+            <div class="venue-card">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=85"
+                    alt="Mariëta">
+                <div class="venue-details">
+                    <div class="venue-title">Mariëta</div>
+                    <div class="venue-address">7.2 km • Unit no. T2 102, Two Horizon</div>
+                    <div class="next-event">
+                        <div class="next-event-label">NEXT UP</div>
+                        <div class="event-title">Can Gurgaon Handle The...</div>
+                        <div class="event-date">Fri, 14 Aug - Mon, 31 Aug, Multiple Dates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="venue-card">
+                <img src="https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=600&q=85"
+                    alt="Hideout Comedy Club">
+                <div class="venue-details">
+                    <div class="venue-title">Hideout Comedy Club</div>
+                    <div class="venue-address">21.6 km • 1, PVR Anupam, Saket</div>
+                    <div class="next-event">
+                        <div class="next-event-label">NEXT UP</div>
+                        <div class="event-title">ALL STAR COMEDY SHOW...</div>
+                        <div class="event-date">Fri, 14 Aug - Mon, 17 Aug, Multiple Dates</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="venue-card">
+                <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=600&q=85"
+                    alt="D-Dion By Play">
+                <div class="venue-details">
+                    <div class="venue-title">D-Dion By Play | Qutab Institutional Area</div>
+                    <div class="venue-address">21.9 km • Qutab Institutional Area</div>
+                    <div class="next-event">
+                        <div class="next-event-label">NEXT UP</div>
+                        <div class="event-title">Saturday Night at D-Dion</div>
+                        <div class="event-date">Sat, 15 Aug, 12:00 AM - Sun, 16 Aug</div>
+                    </div>
+                </div>
+            </div>
+            <div class="venue-card">
+                <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=85"
+                    alt="Cosy Box">
+                <div class="venue-details">
+                    <div class="venue-title">Cosy Box | DLF Horizon Center</div>
+                    <div class="venue-address">6.7 km • DLF Horizon Center</div>
+                    <div class="next-event">
+                        <div class="next-event-label">NEXT UP</div>
+                        <div class="event-title">Brunches at Cosy</div>
+                        <div class="event-date">Sat, 15 Aug onwards, Multiple Dates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="venue-card">
+                <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=85"
+                    alt="ROOM XO Gurgaon">
+                <div class="venue-details">
+                    <div class="venue-title">ROOM XO Gurgaon</div>
+                    <div class="venue-address">7.3 km • 2nd Floor, Xo Bar, Gurgaon</div>
+                    <div class="next-event">
+                        <div class="next-event-label">NEXT UP</div>
+                        <div class="event-title">Room XO presents...</div>
+                        <div class="event-date">Sat, 15 Aug, 10:00 PM - Sun, 16 Aug</div>
+                    </div>
+                </div>
+            </div>
+            <div class="venue-card">
+                <img src="https://cdn.district.in/assets/events/publisher/event_cover_image_vertical/01KTV396JYBGCTHMQY4JMYEGFH.png"
+                    alt="Mariëta">
+                <div class="venue-details">
+                    <div class="venue-title">Mariëta</div>
+                    <div class="venue-address">7.2 km • Unit no. T2 102, Two Horizon</div>
+                    <div class="next-event">
+                        <div class="next-event-label">NEXT UP</div>
+                        <div class="event-title">Can Gurgaon Handle The...</div>
+                        <div class="event-date">Fri, 14 Aug - Mon, 31 Aug, Multiple Dates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="venue-card">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=85"
+                    alt="Mariëta">
+                <div class="venue-details">
+                    <div class="venue-title">Mariëta</div>
+                    <div class="venue-address">7.2 km • Unit no. T2 102, Two Horizon</div>
+                    <div class="next-event">
+                        <div class="next-event-label">NEXT UP</div>
+                        <div class="event-title">Can Gurgaon Handle The...</div>
+                        <div class="event-date">Fri, 14 Aug - Mon, 31 Aug, Multiple Dates</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ================= SHOP BY CATEGORIES ================= -->
+    <section class="mt-5 mx-auto px-0" style="max-width: 1250px;">
+        <h2 class="fw-semibold mb-4"> Shop by Categories</h2>
+        <div class="d-flex justify-content-between align-items-start gap-3 overflow-x-auto">
+            <!-- All Stores -->
+            <div class="flex-shrink-0" style="width: 140px;">
+                <img src="https://b.zmtcdn.com/data/edition_assets/17649290576042.png" class="img-fluid w-100"
+                    alt="All Stores">
+            </div>
+            <div class="flex-shrink-0" style="width: 140px;">
+                <img src="https://b.zmtcdn.com/data/edition_assets/17824752199634.png" class="img-fluid w-100"
+                    alt="Footwear">
+            </div>
+            <div class="flex-shrink-0" style="width: 140px;">
+                <img src="https://b.zmtcdn.com/data/edition_assets/17824750641252.png" class="img-fluid w-100"
+                    alt="Apparel">
+            </div>
+            <div class="flex-shrink-0" style="width: 140px;">
+                <img src="https://b.zmtcdn.com/data/edition_assets/17742724254053.avif" class="img-fluid w-100"
+                    alt="Accessories">
+            </div>
+            <div class="flex-shrink-0" style="width: 140px;">
+                <img src="https://b.zmtcdn.com/data/edition_assets/17649285195402.png" class="img-fluid w-100"
+                    alt="Salon & Wellness">
+            </div>
+            <div class="flex-shrink-0" style="width: 140px;">
+                <img src="https://b.zmtcdn.com/data/edition_assets/17649294909382.png" class="img-fluid w-100"
+                    alt="Jewellery">
+            </div>
+            <div class="flex-shrink-0" style="width: 140px;">
+                <img src="https://b.zmtcdn.com/data/edition_assets/17658157910133.avif" class="img-fluid w-100"
+                    alt="Home & Furniture">
+            </div>
+            <div class="flex-shrink-0" style="width: 140px;">
+                <img src="https://b.zmtcdn.com/data/edition_assets/17649287038562.png" class="img-fluid w-100"
+                    alt="Beauty">
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-dark">
+        <footer class=" text-white mt-5 w-100 container-fluid border border-1 ">
+            <div class="container-fluid px-3 ">
+                <div class="row py-4">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <img src="https://b.zmtcdn.com/data/edition_assets/17466982242413.svg" alt="logo" width="50%">
+                        <div class="d-flex gap-3 mt-3">
+                            <a href="#" class="text-white"><i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                            <a href="#" class="text-white"> <i class="fa-brands fa-facebook"></i>
+                            </a>
+                            <a href="#" class="text-white">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a href="#" class="text-white">
+                                <i class="fa-brands fa-x-twitter"></i>
+                            </a>
+                            <a href="#" class="text-white"> <i class="fa-brands fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <h6 class="fw-bold mb-3">Help</h6>
+                        <ul class="list-unstyled">
+                            <li>
+                                <a href="#" class="text-decoration-none text-light">Contact Us</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <h6 class="fw-bold mb-3">Quick Links</h6>
+                        <ul class="list-unstyled">
+                            <li>
+                                <a href="#" class="text-decoration-none text-light"> List your events</a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-decoration-none text-light"> List your restaurant</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <h6 class="fw-bold mb-3">Useful Links</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-decoration-none text-light">Zomato</a></li>
+                            <li><a href="#" class="text-decoration-none text-light">Blinkit</a></li>
+                            <li><a href="#" class="text-decoration-none text-light">Feeding India</a></li>
+                            <li><a href="#" class="text-decoration-none text-light">Hyperpure</a></li>
+                        </ul>
+                    </div>
+                    <!-- Download App -->
+                    <div class="col-lg-3 col-md-12 mb-4">
+                        <h6 class="fw-bold mb-3">Download App</h6>
+                        <div class="bg-secondary p-2 rounded d-inline-flex align-items-center">
+                            <img src="https://w7.pngwing.com/pngs/1006/79/png-transparent-qr-code-qr-code-qr-code-thumbnail.png"
+                                width="50" alt="QR">
+                            <div class="ms-2">
+                                <p class="mb-0 fw-bold">Scan to Download</p>
+                                <small class="text-muted">Available on iOS & Android</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="border-secondary">
+                <div class="row pb-3">
+                    <div class="col-md-8">
+                        <p class="small mb-1">© 2026 District. All rights reserved.</p>
+                        <p class="small text-muted">
+                            By accessing this page, you confirm that you have read,
+                            understood, and agreed to our Terms of Service,
+                            Cookie Policy, Privacy Policy, and Content Guidelines.
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <a href="#" class="text-decoration-none text-light me-3">Terms & Conditions</a>
+                        <a href="#" class="text-decoration-none text-light"> Privacy Policy</a>
+                    </div>
+                    <p class="small text-light">By accessing this page understood, and agreed to our Terms of
+                        Service, Cookie Policy, Privacy Policy, and Content Guidelines.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+</html>
